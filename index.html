@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QRスポットマップ</title>
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <h1>QRスポットマップ</h1>
+      <p>QRコードで、行った場所を地図に記録しよう</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Left Column: QR Scanner & Spot List -->
+    <div class="left-column">
+      
+      <!-- Card 1: QR Code Reader -->
+      <section class="card">
+        <div class="card-header">
+          <span class="step-badge">1</span>
+          <h2>QRコードを読み込む</h2>
+        </div>
+
+        <div class="scan-buttons">
+          <label for="qr-file-input" class="btn btn-teal">画像から読み込む</label>
+          <input type="file" id="qr-file-input" accept="image/*" hidden>
+          <button type="button" id="camera-btn" class="btn btn-navy">カメラで読み込む</button>
+        </div>
+
+        <!-- Camera Preview Area (Hidden until activated) -->
+        <div id="camera-wrapper" class="camera-wrapper hidden">
+          <div id="reader"></div>
+          <button type="button" id="stop-camera-btn" class="btn btn-secondary btn-sm">カメラを閉じる</button>
+        </div>
+
+        <!-- Hidden container required by html5-qrcode for file scanning -->
+        <div id="file-reader" hidden></div>
+
+        <!-- Status / Error Message -->
+        <p id="message-box" class="message-box hidden"></p>
+      </section>
+
+      <!-- Card 3: Spot List -->
+      <section class="card">
+        <div class="card-header space-between">
+          <div class="title-group">
+            <span class="step-badge">3</span>
+            <h2>スポット一覧</h2>
+          </div>
+          <span id="spot-count" class="count-badge">0 件</span>
+        </div>
+
+        <ul id="spot-list" class="spot-list">
+          <!-- Spots will be dynamically inserted here -->
+        </ul>
+      </section>
+
+    </div>
+
+    <!-- Right Column: Map -->
+    <div class="right-column">
+      <section class="card map-card">
+        <div class="card-header space-between">
+          <div class="title-group">
+            <span class="step-badge">2</span>
+            <h2>地図</h2>
+          </div>
+          <div class="map-controls">
+            <button type="button" id="current-loc-btn" class="btn btn-light">現在地</button>
+            <button type="button" id="fit-all-btn" class="btn btn-light">全体を表示</button>
+          </div>
+        </div>
+
+        <div id="map"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Libraries (Must load before script.js) -->
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

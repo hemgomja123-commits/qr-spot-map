@@ -1,0 +1,330 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background-color: #eef2f6;
+  color: #1e293b;
+  line-height: 1.5;
+}
+
+/* Header */
+.app-header {
+  background-color: #1c3144;
+  color: #ffffff;
+  padding: 18px 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.app-header h1 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.app-header p {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+/* Main Grid Layout */
+.container {
+  max-width: 1360px;
+  margin: 20px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Cards */
+.card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.card-header.space-between {
+  justify-content: space-between;
+}
+
+.title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-header h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #247b7b;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.count-badge {
+  background-color: #1c3144;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 11px 14px;
+  transition: opacity 0.2s, transform 0.1s;
+  text-align: center;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.scan-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn-teal {
+  background-color: #247b7b;
+  color: #ffffff;
+}
+
+.btn-navy {
+  background-color: #1c3144;
+  color: #ffffff;
+}
+
+.btn-light {
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}
+
+.btn-danger {
+  background-color: #e74c3c;
+  color: #ffffff;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}
+
+.btn-secondary {
+  background-color: #64748b;
+  color: #ffffff;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.82rem;
+}
+
+/* Camera Preview */
+.camera-wrapper {
+  margin-top: 14px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  padding: 8px;
+}
+
+#reader {
+  width: 100%;
+}
+
+/* Message Box */
+.message-box {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.message-box.success {
+  background-color: #e6f4ea;
+  color: #1e7e34;
+  border: 1px solid #c3e6cb;
+}
+
+.message-box.error {
+  background-color: #fdecea;
+  color: #c62828;
+  border: 1px solid #f5c6cb;
+}
+
+.message-box.info {
+  background-color: #e8f0fe;
+  color: #1967d2;
+  border: 1px solid #d2e3fc;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Spot List */
+.spot-list {
+  list-style: none;
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+.spot-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.spot-item:last-child {
+  border-bottom: none;
+}
+
+.spot-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.spot-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.spot-time {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.spot-distance {
+  font-size: 0.8rem;
+  color: #334155;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.spot-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.empty-message {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.88rem;
+  padding: 24px 0;
+}
+
+/* Map Area */
+.map-controls {
+  display: flex;
+  gap: 8px;
+}
+
+#map {
+  width: 100%;
+  height: 560px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  z-index: 1;
+}
+
+/* Custom Leaflet Popup Styling */
+.popup-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+
+.popup-time {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* Responsive Design for Smartphones */
+@media (max-width: 860px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  /* Order on mobile: 1. Reader -> 2. Map -> 3. List */
+  .left-column {
+    display: contents;
+  }
+
+  .left-column > .card:first-child {
+    order: 1;
+  }
+
+  .right-column {
+    order: 2;
+  }
+
+  .left-column > .card:last-child {
+    order: 3;
+  }
+
+  #map {
+    height: 380px;
+  }
+}
